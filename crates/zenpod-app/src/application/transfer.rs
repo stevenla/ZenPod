@@ -57,7 +57,7 @@ pub struct TransferOptions {
     /// 動画の置き場所 (ビデオの画面で開いているところ: ムービー・番組など)。無ければ動画のタグのまま
     #[serde(default)]
     pub video_placement: VideoPlacement,
-    /// アルバムアーティストのタグをアーティストのタグに変換して送る (`AddOptions::album_artist_to_artist`)
+    /// アルバムアーティストのタグをアーティストのタグに変換して送る (`AddOptions::album_artist_to_artist`。iPod OS だけ)
     #[serde(default)]
     pub album_artist_to_artist: bool,
 }

@@ -41,7 +41,8 @@ pub struct AddOptions {
     /// iPod に置くコピーの埋め込みのジャケットを、長い辺がこの大きさまでのベースラインの JPEG にする
     /// (`media::shrink_embedded_cover`。PC の元のファイルは変えない)。None ならそのまま
     pub shrink_artwork: Option<u32>,
-    /// アルバムアーティストのタグをアーティストのタグに変換して送る (`media::convert_album_artist`)。
+    /// アルバムアーティストのタグをアーティストのタグに変換して送る (`media::convert_album_artist`。
+    /// iPod OS だけ。Rockbox はアルバムアーティストをそのまま扱えるので変換しない)。
     /// 元のアーティストが違うときは曲名に (feat. ...) として残す。
     /// タグを書き換えるのは iPod に置くコピーだけで、PC の元のファイルは変えない
     pub album_artist_to_artist: bool,
