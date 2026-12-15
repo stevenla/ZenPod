@@ -211,7 +211,7 @@ export async function openSettings() {
         ${artSizeHtml("set-art-size")}
       </div>
       ${check("autoReading", tr("日本語の曲名・アーティスト名に読みを付ける"), tr("日本語の曲名が iPod で正しい順に並びます (日本語以外の曲名は変わりません)"))}
-      ${check("albumArtistToArtist", tr("アルバムアーティストをアーティストに変換する"), tr("アルバムアーティストのタグがある曲は、その値をアーティストのタグにして転送します (iPod に入れるコピーだけ。PC の元のファイルは変わりません)"))}
+      ${check("albumArtistToArtist", tr("アルバムアーティストをアーティストに変換する"), tr("アルバムアーティストのタグがある曲は、その値をアーティストのタグにして転送します。元のアーティストが違うときは曲名に (feat. ...) として残します (iPod に入れるコピーだけ。PC の元のファイルは変わりません)"))}
     </div>
     <div class="set-card">
       <div class="set-title">${esc(tr("ポッドキャスト"))}</div>
