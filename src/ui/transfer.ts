@@ -129,6 +129,7 @@ export async function startTransfer(
       videoSize: getStored("videoSize") ?? "640",
       photoAlbum: dropPhotoAlbum(),
       videoPlacement: dropVideoPlacement(),
+      albumArtistToArtist: pref("albumArtistToArtist"),
     },
   });
   if (total == null) return false;

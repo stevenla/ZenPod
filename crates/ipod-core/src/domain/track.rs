@@ -40,6 +40,9 @@ pub struct AddOptions {
     /// iPod に置くコピーの埋め込みのジャケットを、長い辺がこの大きさまでのベースラインの JPEG にする
     /// (`media::shrink_embedded_cover`。PC の元のファイルは変えない)。None ならそのまま
     pub shrink_artwork: Option<u32>,
+    /// アルバムアーティストのタグをアーティストのタグに変換して送る (`media::album_artist_to_artist`)。
+    /// タグを書き換えるのは iPod に置くコピーだけで、PC の元のファイルは変えない
+    pub album_artist_to_artist: bool,
 }
 
 impl Default for AddOptions {
@@ -53,6 +56,7 @@ impl Default for AddOptions {
             lossy_to: ConvertTarget::LOSSY_DEFAULT,
             convert_all_to: None,
             shrink_artwork: None,
+            album_artist_to_artist: false,
         }
     }
 }

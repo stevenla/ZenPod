@@ -1277,5 +1277,7 @@
   "次のアルバムは iPod にあったので、選んだ曲で上書きしていました。中止したので途中までで、今回送らなかった曲は消していません。": "These albums were already on your iPod and were being replaced with the songs you chose. The transfer was stopped partway, so songs you didn't send weren't deleted.",
   "曲の一覧のアーティスト名・アルバム名を押すと、その一覧へ移る": "Click an artist or album name in the song list to go to it",
   "戻る (⌘ [)": "Back (⌘ [)",
-  "戻る (Alt + ←)": "Back (Alt + ←)"
+  "戻る (Alt + ←)": "Back (Alt + ←)",
+  "アルバムアーティストをアーティストに変換する": "Convert Album Artist to Artist",
+  "アルバムアーティストのタグがある曲は、その値をアーティストのタグにして転送します (iPod に入れるコピーだけ。PC の元のファイルは変わりません)": "For songs with an Album Artist tag, use that value as the Artist tag when transferring (only the copy on your iPod is changed; the files on your PC aren't changed)"
 }

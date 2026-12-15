@@ -57,6 +57,9 @@ pub struct TransferOptions {
     /// 動画の置き場所 (ビデオの画面で開いているところ: ムービー・番組など)。無ければ動画のタグのまま
     #[serde(default)]
     pub video_placement: VideoPlacement,
+    /// アルバムアーティストのタグをアーティストのタグに変換して送る (`AddOptions::album_artist_to_artist`)
+    #[serde(default)]
+    pub album_artist_to_artist: bool,
 }
 
 impl TransferOptions {
@@ -71,6 +74,7 @@ impl TransferOptions {
             lossy_to: target(&self.lossy_to, ConvertTarget::LOSSY_DEFAULT),
             convert_all_to: self.convert_all_to.as_deref().and_then(ConvertTarget::parse),
             shrink_artwork: self.shrink_artwork.then(|| ipod_core::media::cover::embed_size(self.artwork_size)),
+            album_artist_to_artist: self.album_artist_to_artist,
         }
     }
 
@@ -209,7 +213,7 @@ impl Transfer {
                         let res = if let Some(Decision::Skip { .. }) = decision {
                             // 変換は待たない。プレイリストへの転送なら、曲ごとに一致した iPod の曲だけを足す
                             ahead.discard(i);
-                            let dup = playlist.and_then(|_| session.try_write(|lib| lib.duplicate_id(f)).flatten());
+                            let dup = playlist.and_then(|_| session.try_write(|lib| lib.duplicate_id_with(f, &opts)).flatten());
                             Ok(AddOutcome::Duplicate { title: String::new(), id: dup.map(|d| d.to_string()).unwrap_or_default() })
                         } else {
                             // 変換しておいたものがあれば使う (無ければ今までどおり書き込むときに変換する)
